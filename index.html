@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- Login e cadastro usam o mesmo formulário -->
+    <section id="acesso">
+      <h1 id="titulo">Entrar</h1>
+      <form id="form">
+        <label id="campo-nome" hidden>Nome
+          <input id="nome" autocomplete="name">
+        </label>
+        <label>E-mail
+          <input id="email" type="email" autocomplete="email" required>
+        </label>
+        <label>Senha
+          <input id="senha" type="password" minlength="6" autocomplete="current-password" required>
+        </label>
+        <button id="enviar">Entrar</button>
+      </form>
+      <p id="mensagem" role="status"></p>
+      <button id="trocar" class="link" type="button">Primeiro acesso? Criar conta</button>
+    </section>
+
+    <!-- Aparece depois do login -->
+    <section id="area" hidden>
+      <h1 id="ola">Olá!</h1>
+      <p id="usuario"></p>
+      <button id="sair" type="button">Sair</button>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
