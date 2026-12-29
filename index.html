@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Entrar</title>
+  <title>Fliperama</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="jogos.css?v=1">
 </head>
 <body>
   <main>
-    <!-- Login e cadastro usam o mesmo formulário -->
     <section id="acesso">
       <h1 id="titulo">Entrar</h1>
       <form id="form">
@@ -21,21 +21,37 @@
         <label>Senha
           <input id="senha" type="password" minlength="6" autocomplete="current-password" required>
         </label>
+        <button id="ver" class="link" type="button">Mostrar senha</button>
         <button id="enviar">Entrar</button>
       </form>
       <p id="mensagem" role="status"></p>
       <button id="trocar" class="link" type="button">Primeiro acesso? Criar conta</button>
     </section>
 
-    <!-- Aparece depois do login -->
     <section id="area" hidden>
       <h1 id="ola">Olá!</h1>
       <p id="usuario"></p>
-      <button id="sair" type="button">Sair</button>
+
+      <div id="menu">
+        <button class="cartao reflexo" data-jogo="reflexo">⚡ Reflexo <small>Recorde: <b id="r-reflexo">0</b></small></button>
+        <button class="cartao memoria" data-jogo="memoria">🧠 Memória <small>Recorde: <b id="r-memoria">0</b></small></button>
+        <button class="cartao cores" data-jogo="cores">🎨 Cores <small>Recorde: <b id="r-cores">0</b></small></button>
+      </div>
+
+      <div id="tela" hidden>
+        <p id="placar" role="status"></p>
+        <div id="palco"></div>
+        <button id="de-novo" type="button">Jogar de novo</button>
+        <button id="voltar" class="link" type="button">Voltar aos jogos</button>
+      </div>
+
+      <p id="aviso" role="status"></p>
+      <button id="sair" class="link" type="button">Sair</button>
     </section>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
+  <script src="jogos.js?v=1"></script>
 </body>
 </html>
